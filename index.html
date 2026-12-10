@@ -92,9 +92,10 @@
     }
 
     .segment-pill {
-      transition: transform 0.35s var(--bounce-ease);
+      transition: transform 0.35s var(--bounce-ease), box-shadow 0.25s ease;
     }
 
+    /* Time Picker Indicator Styling */
     input[type="time"]::-webkit-calendar-picker-indicator {
       opacity: 0.6;
       cursor: pointer;
@@ -127,7 +128,7 @@
         <div>
           <div class="flex items-center gap-1.5">
             <h1 class="text-[17px] font-bold tracking-tight leading-none">Smart Charge</h1>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold tracking-wide rounded-md bg-[#0071E3] text-white dark:bg-[#0A84FF]">v2.0</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold tracking-wide rounded-md bg-[#0071E3] text-white dark:bg-[#0A84FF]">v1.0</span>
           </div>
           <p class="text-[11px] text-[#86868B] mt-0.5 font-medium">72V 30Ah • 6A Charger • Circulate</p>
         </div>
@@ -163,27 +164,31 @@
       <!-- LEFT COLUMN: Inputs & Controls -->
       <section class="lg:col-span-5 space-y-4 sm:space-y-5">
 
-        <!-- Card 1: Current Time & Optional Departure Time -->
+        <!-- Card 1: Current Time & Optional Departure Time (Symmetrical Layout & 24h Picker) -->
         <div class="bg-white dark:bg-[#1C1C1E] rounded-[24px] p-5 sm:p-6 border border-black/[0.06] dark:border-white/[0.08] shadow-apple dark:shadow-apple-dark space-y-4">
           
-          <!-- Current Time Row -->
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <label for="currentTime" class="block text-[12.5px] font-medium text-[#86868B]">เวลาปัจจุบัน</label>
-              <input type="time" id="currentTime" class="tabular-nums text-[26px] sm:text-[28px] font-bold tracking-tight bg-transparent border-none p-0 mt-0.5 focus:outline-none text-[#1D1D1F] dark:text-white" />
+          <!-- Current Time Row (Symmetrical 12-col Grid) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="currentTime" class="text-[12.5px] font-medium text-[#86868B]">เวลาปัจจุบัน</label>
             </div>
-            <button id="nowBtn" type="button" class="tactile-btn px-3.5 py-2 rounded-full text-[12.5px] font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-[#0071E3] dark:text-[#0A84FF] flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"></circle>
-                <path stroke-linecap="round" d="M12 7v5l3 2"></path>
-              </svg>
-              ใช้เวลาตอนนี้
-            </button>
+            <div class="grid grid-cols-12 gap-2.5">
+              <div class="col-span-7 bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+                <input type="time" id="currentTime" lang="th-TH" class="tabular-nums w-full text-[18px] font-bold bg-transparent border-none p-0 focus:outline-none text-[#1D1D1F] dark:text-white" />
+              </div>
+              <button id="nowBtn" type="button" class="col-span-5 tactile-btn rounded-2xl px-2.5 py-2.5 text-[12px] font-semibold bg-[#F5F5F7] hover:bg-[#E8E8ED] dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center gap-1">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+                </svg>
+                <span>ใช้เวลาตอนนี้</span>
+              </button>
+            </div>
           </div>
 
           <div class="h-px bg-black/[0.06] dark:bg-white/[0.08]"></div>
 
-          <!-- Optional Departure Time + Quick Buffer Input -->
+          <!-- Optional Departure Time + Quick Buffer Input (Symmetrical 12-col Grid) -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <label for="departureTime" class="text-[12.5px] font-medium text-[#86868B]">
@@ -195,9 +200,9 @@
             </div>
 
             <div class="grid grid-cols-12 gap-2.5">
-              <!-- Departure Time Picker -->
+              <!-- Departure Time Picker (24-Hour) -->
               <div class="col-span-7 bg-[#F5F5F7] dark:bg-[#2C2C2E] rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
-                <input type="time" id="departureTime" class="tabular-nums w-full text-[18px] font-bold bg-transparent border-none p-0 focus:outline-none text-[#1D1D1F] dark:text-white" />
+                <input type="time" id="departureTime" lang="th-TH" class="tabular-nums w-full text-[18px] font-bold bg-transparent border-none p-0 focus:outline-none text-[#1D1D1F] dark:text-white" />
               </div>
 
               <!-- Quick Pre-departure Cooldown Buffer -->
@@ -218,16 +223,16 @@
         <!-- Card 2: Dual Battery Sliders (Current % & Target %) -->
         <div class="bg-white dark:bg-[#1C1C1E] rounded-[24px] p-5 sm:p-6 border border-black/[0.06] dark:border-white/[0.08] shadow-apple dark:shadow-apple-dark space-y-5">
 
-          <!-- Slider 1: Current Battery % -->
+          <!-- Slider 1: Current Battery % (Default 20%) -->
           <div>
             <div class="flex items-baseline justify-between mb-2">
               <label for="currentBatteryRange" class="text-[13px] font-medium text-[#86868B]">แบตเตอรี่คงเหลือ</label>
               <div class="flex items-baseline gap-0.5 bg-[#F5F5F7] dark:bg-[#2C2C2E] px-2.5 py-1 rounded-xl">
-                <input type="number" id="currentBatteryInput" min="0" max="100" value="41" class="tabular-nums w-12 text-right text-[24px] font-bold tracking-tight bg-transparent border-none p-0 focus:outline-none text-[#1D1D1F] dark:text-white" />
+                <input type="number" id="currentBatteryInput" min="0" max="100" value="20" class="tabular-nums w-12 text-right text-[24px] font-bold tracking-tight bg-transparent border-none p-0 focus:outline-none text-[#1D1D1F] dark:text-white" />
                 <span class="text-[15px] font-semibold text-[#86868B]">%</span>
               </div>
             </div>
-            <input type="range" id="currentBatteryRange" min="0" max="100" value="41" class="w-full" />
+            <input type="range" id="currentBatteryRange" min="0" max="100" value="20" class="w-full" />
           </div>
 
           <div class="h-px bg-black/[0.06] dark:bg-white/[0.08]"></div>
@@ -275,7 +280,7 @@
           </div>
 
           <p id="modeDescription" class="text-[12.5px] text-[#6E6E73] dark:text-[#98989D] mt-3 leading-relaxed">
-            <strong>Auto:</strong> ใช้โหมด Normal เป็นหลัก และจะสลับเป็น Early ยิงยาวให้อัตโนมัติหากเวลาออกเดินทางกระชั้นชิดเกินกว่าจะแบ่งรอบทัน
+            <strong>Auto:</strong> ใช้โหมด Normal เป็นหลัก (หากเวลาจำกัดแต่ยังทำได้ ≥ 95% จะคงรอบมีพักไว้) และสลับเป็น <strong class="text-[#FF3B30] dark:text-[#FF453A]">Early</strong> ยิงยาวอัตโนมัติถ้าต่ำกว่า 95%
           </p>
         </div>
 
@@ -289,12 +294,20 @@
           <!-- Output Header -->
           <div class="flex items-center justify-between gap-2 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#34C759] animate-pulse"></span>
-              <span class="text-[13.5px] font-semibold tracking-tight">ค่าตั้งปลั๊กโหมด Circulate</span>
+              <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-[#34C759] animate-pulse"></span>
+              <span class="text-[13.5px] font-semibold tracking-tight">โหมด Circulate</span>
             </div>
             <span id="effectiveModeBadge" class="tabular-nums text-[12px] font-semibold px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]">
               Normal Mode
             </span>
+          </div>
+
+          <!-- Over-95% Battery Health Warning Banner (Directly below "โหมด Circulate") -->
+          <div id="over95WarningBanner" class="hidden mt-3.5 px-4 py-3 rounded-2xl text-[12.5px] font-medium flex items-start gap-2.5 bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#D70015] dark:text-[#FF453A]">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            <span>เป้าหมายเกิน 95% ไม่ดีต่ออายุแบตเตอรี่ในระยะยาวครับ ชาร์จเกิน 95% บ่อยๆ จะทำให้เซลล์แบตเสื่อมไวและเกิดความร้อนสะสมช่วงท้าย แนะนำตั้งไว้ไม่เกิน 80–95%</span>
           </div>
 
           <!-- Smart Notification Banner -->
@@ -326,14 +339,15 @@
 
           <!-- Start Duration & End Duration -->
           <div class="grid grid-cols-2 gap-3 sm:gap-4 mt-3 sm:mt-4">
-            <div class="rounded-[20px] bg-[#34C759]/10 dark:bg-[#30D158]/15 p-4 border border-[#34C759]/20">
-              <div class="flex items-center gap-1.5 text-[12px] font-semibold text-[#248A3D] dark:text-[#30D158]">
-                <span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+            <div id="startDurCard" class="rounded-[20px] bg-[#34C759]/10 dark:bg-[#30D158]/15 p-4 border border-[#34C759]/20">
+              <div id="startDurHeader" class="flex items-center gap-1.5 text-[12px] font-semibold text-[#248A3D] dark:text-[#30D158]">
+                <span id="startDurDot" class="w-2 h-2 rounded-full bg-[#34C759]"></span>
                 Start Duration (จ่ายไฟ)
               </div>
               <div id="outStartDuration" class="tabular-nums text-[26px] sm:text-[30px] font-bold text-[#1D1D1F] dark:text-white mt-1">
                 1h 0m
               </div>
+              <span id="outTotalOnNote" class="block text-[11px] text-[#248A3D] dark:text-[#30D158] mt-0.5">จ่ายไฟรวม 1h 0m</span>
             </div>
 
             <div class="rounded-[20px] bg-amber-500/10 dark:bg-amber-500/15 p-4 border border-amber-500/20">
@@ -344,6 +358,7 @@
               <div id="outEndDuration" class="tabular-nums text-[26px] sm:text-[30px] font-bold text-[#1D1D1F] dark:text-white mt-1">
                 0h 5m
               </div>
+              <span id="outTotalOffNote" class="block text-[11px] text-amber-700 dark:text-amber-300 mt-0.5">พักรวม 0h 5m</span>
             </div>
           </div>
 
@@ -352,7 +367,7 @@
             <div class="flex items-baseline justify-between mb-2">
               <span class="text-[13px] font-medium text-[#86868B]">แบตเตอรี่ที่คาดว่าจะได้</span>
               <div class="tabular-nums text-[15px] font-semibold">
-                <span id="progStartPct" class="text-[#86868B]">41%</span>
+                <span id="progStartPct" class="text-[#86868B]">20%</span>
                 <span class="mx-1.5 text-[#86868B]">→</span>
                 <span id="progEndPct" class="text-[#34C759] text-[22px] font-bold">95%</span>
               </div>
@@ -361,7 +376,7 @@
             <div class="h-3.5 w-full rounded-full bg-[#F5F5F7] dark:bg-[#2C2C2E] overflow-hidden p-0.5">
               <div class="relative w-full h-full rounded-full overflow-hidden">
                 <div id="barTotal" class="absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#34C759] to-[#30D158] transition-all duration-500 ease-out" style="width: 95%;"></div>
-                <div id="barBase" class="absolute top-0 left-0 h-full rounded-l-full bg-[#1D1D1F]/25 dark:bg-white/30 transition-all duration-300 ease-out" style="width: 41%;"></div>
+                <div id="barBase" class="absolute top-0 left-0 h-full rounded-l-full bg-[#1D1D1F]/25 dark:bg-white/30 transition-all duration-300 ease-out" style="width: 20%;"></div>
               </div>
             </div>
 
@@ -394,8 +409,8 @@
 
         </div>
 
-        <p class="text-center text-[11.5px] text-[#86868B] px-2">
-          เรตชาร์จ 72V 30Ah (6A): 0–80% = 3 นาที/% • 80–100% = 4 นาที/% • บันทึกการตั้งค่าอัตโนมัติในเครื่อง
+        <p id="rateFooterNote" class="text-center text-[11.5px] text-[#86868B] px-2">
+          เรตชาร์จ 72V 30Ah (6A): 0–80% = 3 นาที/% • 80–100% = 3.2 นาที/% • บันทึกการตั้งค่าอัตโนมัติในเครื่อง
         </p>
 
       </section>
@@ -419,52 +434,88 @@
         </button>
       </div>
 
-      <div class="space-y-3.5">
+      <div class="space-y-3.5 max-h-[65vh] overflow-y-auto pr-0.5">
         <!-- Setting 1: Pre-cool Time -->
-        <div class="flex items-center justify-between bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
-          <div>
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
             <label for="setPreCool" class="block text-[13.5px] font-semibold">เวลาพักแบตก่อนเริ่มชาร์จ</label>
             <span class="text-[11.5px] text-[#86868B]">บวกเพิ่มจากเวลาปัจจุบัน (Pre-cool)</span>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <input type="number" id="setPreCool" min="0" max="180" class="tabular-nums w-14 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
-            <span class="text-[12px] text-[#86868B]">นาที</span>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setPreCool" min="0" max="180" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">นาที</span>
           </div>
         </div>
 
         <!-- Setting 2: Pre-departure Cooldown Buffer -->
-        <div class="flex items-center justify-between bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
-          <div>
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
             <label for="setBuffer" class="block text-[13.5px] font-semibold">เวลาพักก่อนออกเดินทาง</label>
             <span class="text-[11.5px] text-[#86868B]">ให้อะแดปเตอร์หายร้อนก่อนออกรถ</span>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <input type="number" id="setBuffer" min="0" max="120" class="tabular-nums w-14 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
-            <span class="text-[12px] text-[#86868B]">นาที</span>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setBuffer" min="0" max="120" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">นาที</span>
           </div>
         </div>
 
         <!-- Setting 3: Plug Rest Duration -->
-        <div class="flex items-center justify-between bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
-          <div>
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
             <label for="setRest" class="block text-[13.5px] font-semibold">เวลาพักปลั๊ก (End Duration)</label>
             <span class="text-[11.5px] text-[#86868B]">เวลาตัดพักระหว่างรอบและตอนจบ</span>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <input type="number" id="setRest" min="1" max="60" class="tabular-nums w-14 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
-            <span class="text-[12px] text-[#86868B]">นาที</span>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setRest" min="1" max="60" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">นาที</span>
           </div>
         </div>
 
         <!-- Setting 4: Max Battery Cap -->
-        <div class="flex items-center justify-between bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
-          <div>
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
             <label for="setMaxCap" class="block text-[13.5px] font-semibold">เพดานแบตเตอรี่สูงสุด (Max Cap)</label>
             <span class="text-[11.5px] text-[#86868B]">จำกัดการชาร์จเพื่อถนอมอายุแบต</span>
           </div>
-          <div class="flex items-baseline gap-1.5">
-            <input type="number" id="setMaxCap" min="50" max="100" class="tabular-nums w-14 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
-            <span class="text-[12px] text-[#86868B]">%</span>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setMaxCap" min="50" max="100" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">%</span>
+          </div>
+        </div>
+
+        <!-- Setting 5: Auto -> Early Threshold -->
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
+            <label for="setEarlyThreshold" class="block text-[13.5px] font-semibold">เกณฑ์ Early</label>
+            <span class="text-[11.5px] text-[#86868B]">สลับ Auto → Early เมื่อ Normal ได้ต่ำกว่าเกณฑ์</span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setEarlyThreshold" min="50" max="100" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">%</span>
+          </div>
+        </div>
+
+        <!-- Setting 6: Rate 0-80% -->
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
+            <label for="setRateLow" class="block text-[13.5px] font-semibold">เรตชาร์จช่วง 0–80%</label>
+            <span class="text-[11.5px] text-[#86868B]">กำหนดนาทีต่อ 1% (รองรับทศนิยม)</span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setRateLow" min="0.1" max="30" step="0.1" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">น./%</span>
+          </div>
+        </div>
+
+        <!-- Setting 7: Rate 80-100% -->
+        <div class="flex items-center justify-between gap-3 bg-[#F5F5F7] dark:bg-[#2C2C2E] p-3.5 rounded-2xl">
+          <div class="min-w-0">
+            <label for="setRateHigh" class="block text-[13.5px] font-semibold">เรตชาร์จช่วง 80–100%</label>
+            <span class="text-[11.5px] text-[#86868B]">กำหนดนาทีต่อ 1% (รองรับทศนิยม)</span>
+          </div>
+          <div class="flex items-center justify-end gap-1.5 shrink-0">
+            <input type="number" id="setRateHigh" min="0.1" max="30" step="0.1" class="tabular-nums w-16 text-right text-[18px] font-bold bg-white dark:bg-[#1C1C1E] px-2.5 py-1 rounded-xl border border-black/10 dark:border-white/10 focus:outline-none" />
+            <span class="w-9 text-left text-[12px] text-[#86868B]">น./%</span>
           </div>
         </div>
       </div>
@@ -490,7 +541,10 @@
       preCoolMins: 30,
       cooldownBufferMins: 10,
       restDurationMins: 5,
-      maxCapPct: 95
+      maxCapPct: 95,
+      earlyThresholdPct: 95,
+      rateLowPct: 3,
+      rateHighPct: 3.2
     };
 
     let settings = loadSettings();
@@ -499,7 +553,7 @@
       selectedMode: 'Auto', // 'Auto' | 'Normal' | 'Early'
       currentTime: '13:25',
       departureTime: '', // Optional (empty string = unconstrained)
-      currentPct: 41,
+      currentPct: 20,
       targetPct: settings.maxCapPct,
       lastCopyText: ''
     };
@@ -537,6 +591,9 @@
       setBuffer: document.getElementById('setBuffer'),
       setRest: document.getElementById('setRest'),
       setMaxCap: document.getElementById('setMaxCap'),
+      setEarlyThreshold: document.getElementById('setEarlyThreshold'),
+      setRateLow: document.getElementById('setRateLow'),
+      setRateHigh: document.getElementById('setRateHigh'),
       resetSettingsBtn: document.getElementById('resetSettingsBtn'),
       saveSettingsBtn: document.getElementById('saveSettingsBtn'),
 
@@ -559,15 +616,22 @@
       autoSwitchIndicator: document.getElementById('autoSwitchIndicator'),
       modeDescription: document.getElementById('modeDescription'),
 
+      statusDot: document.getElementById('statusDot'),
       effectiveModeBadge: document.getElementById('effectiveModeBadge'),
+      over95WarningBanner: document.getElementById('over95WarningBanner'),
       infoBanner: document.getElementById('infoBanner'),
       infoBannerText: document.getElementById('infoBannerText'),
       outStartTime: document.getElementById('outStartTime'),
       outEndTime: document.getElementById('outEndTime'),
       outPreCoolNote: document.getElementById('outPreCoolNote'),
       outDeadlineNote: document.getElementById('outDeadlineNote'),
+      startDurCard: document.getElementById('startDurCard'),
+      startDurHeader: document.getElementById('startDurHeader'),
+      startDurDot: document.getElementById('startDurDot'),
       outStartDuration: document.getElementById('outStartDuration'),
       outEndDuration: document.getElementById('outEndDuration'),
+      outTotalOnNote: document.getElementById('outTotalOnNote'),
+      outTotalOffNote: document.getElementById('outTotalOffNote'),
 
       progStartPct: document.getElementById('progStartPct'),
       progEndPct: document.getElementById('progEndPct'),
@@ -578,6 +642,7 @@
       cycleCountBadge: document.getElementById('cycleCountBadge'),
       timelineBar: document.getElementById('timelineBar'),
       timelineSteps: document.getElementById('timelineSteps'),
+      rateFooterNote: document.getElementById('rateFooterNote'),
 
       copyBtn: document.getElementById('copyBtn'),
       copyIcon: document.getElementById('copyIcon'),
@@ -590,7 +655,11 @@
     // ==========================================
     function timeStrToMins(str) {
       if (!str || !str.includes(':')) return null;
-      const [h, m] = str.split(':').map(Number);
+      const parts = str.split(':');
+      if (parts.length !== 2 || parts[0] === '' || parts[1] === '') return null;
+      const h = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
       return (h * 60) + m;
     }
 
@@ -617,30 +686,33 @@
       return `${m} นาที`;
     }
 
-    // 0-80%: 3 mins per 1% | 80-100%: 4 mins per 1%
     function calcMinutesNeeded(fromPct, toPct) {
       if (toPct <= fromPct) return 0;
+      const rLow = Number(settings.rateLowPct) || 3;
+      const rHigh = Number(settings.rateHighPct) || 3.2;
       let mins = 0;
       if (fromPct < 80) {
         const fastEnd = Math.min(80, toPct);
-        mins += (fastEnd - fromPct) * 3;
+        mins += (fastEnd - fromPct) * rLow;
       }
       if (toPct > 80) {
         const slowStart = Math.max(80, fromPct);
-        mins += (toPct - slowStart) * 4;
+        mins += (toPct - slowStart) * rHigh;
       }
       return Math.round(mins);
     }
 
     function calcResultingPct(fromPct, chargeMins) {
       if (chargeMins <= 0) return fromPct;
+      const rLow = Number(settings.rateLowPct) || 3;
+      const rHigh = Number(settings.rateHighPct) || 3.2;
       let cur = fromPct;
       let rem = chargeMins;
 
       if (cur < 80) {
-        const minsTo80 = (80 - cur) * 3;
+        const minsTo80 = (80 - cur) * rLow;
         if (rem <= minsTo80) {
-          cur += rem / 3;
+          cur += rem / rLow;
           rem = 0;
         } else {
           cur = 80;
@@ -649,7 +721,7 @@
       }
 
       if (rem > 0 && cur < 100) {
-        cur += rem / 4;
+        cur += rem / rHigh;
       }
 
       return Math.min(100, Math.round(cur));
@@ -659,28 +731,35 @@
     // 4. CORE SCHEDULING ENGINE (AUTO / NORMAL / EARLY)
     // ==========================================
     function calculateSchedule() {
+      els.rateFooterNote.textContent = `เรตชาร์จ 72V 30Ah (6A): 0–80% = ${settings.rateLowPct} นาที/% • 80–100% = ${settings.rateHighPct} นาที/% • บันทึกการตั้งค่าอัตโนมัติในเครื่อง`;
+
+      if (state.targetPct > 95) {
+        els.over95WarningBanner.classList.remove('hidden');
+      } else {
+        els.over95WarningBanner.classList.add('hidden');
+      }
+
       const nowMins = timeStrToMins(state.currentTime) ?? 0;
       const startMins = (nowMins + settings.preCoolMins) % 1440;
       const restMins = settings.restDurationMins;
       const bufferMins = settings.cooldownBufferMins;
+      const earlyThreshold = settings.earlyThresholdPct;
       const startPct = state.currentPct;
       const targetPct = state.targetPct;
 
       const depMinsRaw = timeStrToMins(state.departureTime);
       const hasDeparture = depMinsRaw !== null;
 
-      // Deadline = Departure Time - Pre-departure Cooldown Buffer
       let deadlineMins = null;
       let availableWindowMins = null;
       if (hasDeparture) {
         deadlineMins = (depMinsRaw - bufferMins + 1440) % 1440;
         availableWindowMins = deadlineMins - startMins;
         if (availableWindowMins <= 0) {
-          availableWindowMins += 1440; // Next day wrap
+          availableWindowMins += 1440;
         }
       }
 
-      // Already at or above target
       if (startPct >= targetPct) {
         return renderOutput({
           effectiveMode: state.selectedMode === 'Auto' ? 'Normal' : state.selectedMode,
@@ -690,6 +769,7 @@
           onMinsPerCycle: 0,
           offMinsPerCycle: restMins,
           totalChargeMins: 0,
+          totalRestMins: 0,
           finalPct: startPct,
           hasDeparture,
           depMinsRaw,
@@ -699,32 +779,50 @@
         });
       }
 
-      // Normal Mode Calculation Helper (Locked 1h 0m charge / restMins rest)
-      const totalNeededMins = calcMinutesNeeded(startPct, targetPct);
-      let normalCycles = Math.max(1, Math.round(totalNeededMins / 60));
-      // Guard against overshooting Max Cap significantly
-      while (normalCycles > 1 && calcResultingPct(startPct, (normalCycles - 1) * 60) >= settings.maxCapPct) {
-        normalCycles--;
-      }
-      const normalTotalDuration = normalCycles * (60 + restMins);
-      const normalChargeMins = normalCycles * 60;
-      const normalFinalPct = Math.min(100, calcResultingPct(startPct, normalChargeMins));
+      // Normal Mode Calculation: keep cycle ~45-60 mins & average ON time across cycles
+      const totalNeededMins = Math.max(1, calcMinutesNeeded(startPct, targetPct));
+      let normalCycles = Math.max(1, Math.ceil(totalNeededMins / 60));
+      let normalOnPerCycle = Math.max(1, Math.round(totalNeededMins / normalCycles));
+      let normalChargeMins = normalOnPerCycle * normalCycles;
+      let normalTotalRestMins = normalCycles * restMins;
+      let normalTotalDuration = normalChargeMins + normalTotalRestMins;
+      let normalFinalPct = Math.min(100, calcResultingPct(startPct, normalChargeMins));
 
-      // Determine Effective Mode (Auto vs Manual Override)
       let effectiveMode = state.selectedMode;
       let bannerType = '';
       let bannerMsg = '';
 
       if (state.selectedMode === 'Auto') {
         if (hasDeparture && availableWindowMins < normalTotalDuration) {
-          effectiveMode = 'Early';
-          bannerType = 'auto-early';
-          bannerMsg = `เวลาจำกัด (ต้องตัดไฟภายใน ${minsToTimeStr(deadlineMins)} น.) ระบบสลับเป็นโหมด Early ยิงยาว 1 รอบเพื่อรีดแบตให้ได้มากที่สุด`;
+          // Check if Normal mode within available time can still reach >= earlyThreshold
+          const fitCycles = Math.floor(availableWindowMins / (60 + restMins));
+          const remMins = availableWindowMins - (fitCycles * (60 + restMins));
+          const extraOn = Math.max(0, remMins - restMins);
+          const partialChargeMins = (fitCycles * 60) + extraOn;
+          const partialPct = calcResultingPct(startPct, partialChargeMins);
+
+          if (partialPct >= earlyThreshold && partialChargeMins > 0) {
+            effectiveMode = 'Normal';
+            const adjCycles = Math.max(1, Math.ceil(partialChargeMins / 60));
+            const adjOnPerCycle = Math.max(1, Math.round(partialChargeMins / adjCycles));
+            normalCycles = adjCycles;
+            normalOnPerCycle = adjOnPerCycle;
+            normalChargeMins = adjOnPerCycle * adjCycles;
+            normalTotalRestMins = adjCycles * restMins;
+            normalTotalDuration = normalChargeMins + normalTotalRestMins;
+            normalFinalPct = calcResultingPct(startPct, normalChargeMins);
+            bannerType = 'info';
+            bannerMsg = `เวลาไม่พอถึงเป้า ${targetPct}% แต่โหมด Normal ยังทำได้ ${normalFinalPct}% (≥ ${earlyThreshold}%) ระบบจึงคงรอบมีพักเพื่อถนอมแบตครับ`;
+          } else {
+            effectiveMode = 'Early';
+            bannerType = 'auto-early';
+            bannerMsg = `เวลาจำกัด (โหมด Normal ได้ไม่ถึง ${earlyThreshold}%) ระบบสลับเป็นโหมด Early สีแดงยิงยาว 1 รอบเพื่อรีดแบตให้ได้มากที่สุด`;
+          }
         } else {
           effectiveMode = 'Normal';
           if (hasDeparture) {
             bannerType = 'info';
-            bannerMsg = `เวลาเหลือเพียงพอ! ระบบใช้โหมด Normal แบ่งรอบมาตรฐานและจบก่อนเวลาตัดไฟ (${minsToTimeStr(deadlineMins)} น.)`;
+            bannerMsg = `เวลาเหลือเพียงพอ! ระบบใช้โหมด Normal เฉลี่ยรอบมาตรฐานและจบก่อนเวลาตัดไฟ (${minsToTimeStr(deadlineMins)} น.)`;
           }
         }
       } else if (state.selectedMode === 'Normal' && hasDeparture && availableWindowMins < normalTotalDuration) {
@@ -732,7 +830,6 @@
         bannerMsg = `คำเตือน: โหมด Normal ใช้เวลาจบรอบถึง ${minsToTimeStr(startMins + normalTotalDuration)} น. ซึ่งเลยเวลาตัดไฟ (${minsToTimeStr(deadlineMins)} น.) แนะนำให้ใช้ Auto หรือ Early`;
       }
 
-      // EXECUTE EFFECTIVE MODE
       if (effectiveMode === 'Normal') {
         const endMins = (startMins + normalTotalDuration) % 1440;
         return renderOutput({
@@ -740,9 +837,10 @@
           startMins,
           endMins,
           cycles: normalCycles,
-          onMinsPerCycle: 60,
+          onMinsPerCycle: normalOnPerCycle,
           offMinsPerCycle: restMins,
           totalChargeMins: normalChargeMins,
+          totalRestMins: normalTotalRestMins,
           finalPct: normalFinalPct,
           hasDeparture,
           depMinsRaw,
@@ -752,9 +850,8 @@
         });
       }
 
-      // EFFECTIVE MODE === 'Early' (1 Continuous Charge + 1 Final Rest)
+      // EFFECTIVE MODE === 'Early'
       if (!hasDeparture) {
-        // Early selected manually without departure time: charge straight to targetPct in 1 cycle + 1 rest
         const onMins = Math.max(1, totalNeededMins);
         const endMins = (startMins + onMins + restMins) % 1440;
         const finalPct = calcResultingPct(startPct, onMins);
@@ -766,16 +863,16 @@
           onMinsPerCycle: onMins,
           offMinsPerCycle: restMins,
           totalChargeMins: onMins,
+          totalRestMins: restMins,
           finalPct,
           hasDeparture: false,
           depMinsRaw: null,
           deadlineMins: null,
-          bannerType: 'info',
-          bannerMsg: 'โหมด Early แบบไม่ระบุเวลาออก: ยิงยาว 1 รอบรวดเดียวจนถึงเป้าหมาย แล้วพักท้าย 1 ครั้ง'
+          bannerType: 'auto-early',
+          bannerMsg: 'โหมด Early พิเศษ: ยิงยาว 1 รอบรวดเดียวจนถึงเป้าหมาย แล้วพักท้าย 1 ครั้ง'
         });
       }
 
-      // Early WITH Departure Time
       if (availableWindowMins <= restMins + 1) {
         return renderOutput({
           effectiveMode: 'Early',
@@ -785,6 +882,7 @@
           onMinsPerCycle: 0,
           offMinsPerCycle: restMins,
           totalChargeMins: 0,
+          totalRestMins: 0,
           finalPct: startPct,
           hasDeparture,
           depMinsRaw,
@@ -800,8 +898,8 @@
       const finalPct = calcResultingPct(startPct, effectiveChargeMins);
 
       if (!bannerMsg && effectiveChargeMins < maxChargeWindow) {
-        bannerType = 'info';
-        bannerMsg = `เวลาเหลือเฟือ! ระบบตัดรอบให้หยุดพอดีที่เป้าหมาย ${finalPct}% (จบก่อนเวลาตัดไฟ ${minsToTimeStr(deadlineMins)} น.)`;
+        bannerType = 'auto-early';
+        bannerMsg = `โหมด Early พิเศษ: ระบบตัดรอบให้หยุดพอดีที่เป้าหมาย ${finalPct}% (จบก่อนเวลาตัดไฟ ${minsToTimeStr(deadlineMins)} น.)`;
       }
 
       return renderOutput({
@@ -812,6 +910,7 @@
         onMinsPerCycle: effectiveChargeMins,
         offMinsPerCycle: restMins,
         totalChargeMins: effectiveChargeMins,
+        totalRestMins: restMins,
         finalPct,
         hasDeparture,
         depMinsRaw,
@@ -833,40 +932,51 @@
         onMinsPerCycle,
         offMinsPerCycle,
         totalChargeMins,
+        totalRestMins,
         finalPct,
         hasDeparture,
         depMinsRaw,
-        deadlineMins,
         bannerType,
         bannerMsg
       } = res;
 
+      const isEarly = effectiveMode === 'Early';
       const startStr = minsToTimeStr(startMins);
       const endStr = minsToTimeStr(endMins);
       const startDurStr = formatSmartPlugDuration(onMinsPerCycle);
       const endDurStr = formatSmartPlugDuration(offMinsPerCycle);
+      const totalOnSmartStr = formatSmartPlugDuration(totalChargeMins);
+      const totalOffSmartStr = formatSmartPlugDuration(totalRestMins);
       const totalChargeThai = formatThaiDuration(totalChargeMins);
+      const totalRestThai = formatThaiDuration(totalRestMins);
 
-      // Update Mode Badges
-      els.effectiveModeBadge.textContent = `${effectiveMode} Mode`;
+      // Badge without "(พิเศษ)"
+      els.effectiveModeBadge.textContent = isEarly ? '⚡ Early Mode' : 'Normal Mode';
+      els.effectiveModeBadge.className = isEarly
+        ? 'tabular-nums text-[12px] font-bold px-3 py-1 rounded-full bg-[#FF3B30] text-white dark:bg-[#FF453A] shadow-sm'
+        : 'tabular-nums text-[12px] font-semibold px-3 py-1 rounded-full bg-[#1D1D1F] text-white dark:bg-white dark:text-[#1D1D1F]';
+
+      els.statusDot.className = isEarly
+        ? 'w-2.5 h-2.5 rounded-full bg-[#FF3B30] animate-pulse'
+        : 'w-2.5 h-2.5 rounded-full bg-[#34C759] animate-pulse';
+
       if (state.selectedMode === 'Auto') {
         els.autoSwitchIndicator.textContent = `Auto → ${effectiveMode}`;
-        els.autoSwitchIndicator.className = effectiveMode === 'Early'
-          ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300'
+        els.autoSwitchIndicator.className = isEarly
+          ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FF3B30]/15 text-[#D70015] dark:text-[#FF453A]'
           : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158]';
       } else {
         els.autoSwitchIndicator.textContent = `บังคับโหมด ${state.selectedMode}`;
-        els.autoSwitchIndicator.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071E3]/12 text-[#0071E3] dark:text-[#0A84FF]';
+        els.autoSwitchIndicator.className = state.selectedMode === 'Early'
+          ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FF3B30]/15 text-[#D70015] dark:text-[#FF453A]'
+          : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071E3]/12 text-[#0071E3] dark:text-[#0A84FF]';
       }
 
-      // Banner Alert
       if (bannerMsg) {
         els.infoBanner.classList.remove('hidden');
         els.infoBannerText.textContent = bannerMsg;
-        if (bannerType === 'warn') {
-          els.infoBanner.className = 'mt-4 px-4 py-3 rounded-2xl text-[12.5px] font-medium flex items-start gap-2.5 bg-[#FF3B30]/10 border border-[#FF3B30]/20 text-[#D70015] dark:text-[#FF453A]';
-        } else if (bannerType === 'auto-early') {
-          els.infoBanner.className = 'mt-4 px-4 py-3 rounded-2xl text-[12.5px] font-medium flex items-start gap-2.5 bg-amber-500/12 border border-amber-500/25 text-amber-800 dark:text-amber-300';
+        if (bannerType === 'warn' || bannerType === 'auto-early') {
+          els.infoBanner.className = 'mt-4 px-4 py-3 rounded-2xl text-[12.5px] font-medium flex items-start gap-2.5 bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#D70015] dark:text-[#FF453A]';
         } else {
           els.infoBanner.className = 'mt-4 px-4 py-3 rounded-2xl text-[12.5px] font-medium flex items-start gap-2.5 bg-[#0071E3]/10 border border-[#0071E3]/20 text-[#0051A8] dark:text-[#64D2FF]';
         }
@@ -874,7 +984,6 @@
         els.infoBanner.classList.add('hidden');
       }
 
-      // Hero Values
       els.outStartTime.textContent = startStr;
       els.outEndTime.textContent = endStr;
       els.outPreCoolNote.textContent = `พักแบตก่อนชาร์จ ${settings.preCoolMins} นาที`;
@@ -882,27 +991,48 @@
         ? `ตัดไฟก่อนออก ${settings.cooldownBufferMins} นาที (ออก ${minsToTimeStr(depMinsRaw)})`
         : `จบช่วงพัก ${offMinsPerCycle} นาทีสุดท้ายพอดี`;
 
+      els.startDurCard.className = isEarly
+        ? 'rounded-[20px] bg-[#FF3B30]/10 dark:bg-[#FF453A]/15 p-4 border border-[#FF3B30]/25'
+        : 'rounded-[20px] bg-[#34C759]/10 dark:bg-[#30D158]/15 p-4 border border-[#34C759]/20';
+      els.startDurHeader.className = isEarly
+        ? 'flex items-center gap-1.5 text-[12px] font-semibold text-[#D70015] dark:text-[#FF453A]'
+        : 'flex items-center gap-1.5 text-[12px] font-semibold text-[#248A3D] dark:text-[#30D158]';
+      els.startDurDot.className = isEarly
+        ? 'w-2 h-2 rounded-full bg-[#FF3B30]'
+        : 'w-2 h-2 rounded-full bg-[#34C759]';
+      els.outTotalOnNote.className = isEarly
+        ? 'block text-[11px] text-[#D70015] dark:text-[#FF453A] mt-0.5'
+        : 'block text-[11px] text-[#248A3D] dark:text-[#30D158] mt-0.5';
+
       els.outStartDuration.textContent = startDurStr;
       els.outEndDuration.textContent = endDurStr;
+      els.outTotalOnNote.textContent = `จ่ายไฟรวม ${totalOnSmartStr}`;
+      els.outTotalOffNote.textContent = `พักรวม ${totalOffSmartStr}`;
 
-      // Progress Bar
       els.progStartPct.textContent = `${state.currentPct}%`;
       els.progEndPct.textContent = `${finalPct}%`;
+      els.progEndPct.className = isEarly
+        ? 'text-[#FF3B30] dark:text-[#FF453A] text-[22px] font-bold'
+        : 'text-[#34C759] text-[22px] font-bold';
       els.barBase.style.width = `${state.currentPct}%`;
       els.barTotal.style.width = `${finalPct}%`;
+      // Keep barTotal green across all modes
+      els.barTotal.className = 'absolute top-0 left-0 h-full rounded-full bg-gradient-to-r from-[#34C759] to-[#30D158] transition-all duration-500 ease-out';
 
-      // Summary Text
+      const pctColorClass = isEarly ? 'text-[#FF3B30] dark:text-[#FF453A]' : 'text-[#34C759]';
       els.outSummary.innerHTML = cycles === 0
         ? `ไม่ต้องตั้งเวลาชาร์จในรอบนี้`
-        : `ชาร์จ <strong class="font-semibold">${cycles} รอบ</strong> (ไฟเข้าจริง ${totalChargeThai}) ได้แบตประมาณ <strong class="font-semibold text-[#34C759]">${finalPct}%</strong> และจบช่วงพัก ${offMinsPerCycle} นาทีสุดท้ายพอดี`;
+        : `ชาร์จ <strong class="font-semibold">${cycles} รอบ</strong> (ไฟเข้าจริง ${totalChargeThai} • พักรวม ${totalRestThai}) ได้แบตประมาณ <strong class="font-semibold ${pctColorClass}">${finalPct}%</strong> และจบช่วงพัก ${offMinsPerCycle} นาทีสุดท้ายพอดี`;
 
-      // Visual Timeline
       els.cycleCountBadge.textContent = cycles === 0 ? '0 รอบ' : `${cycles} รอบ (${effectiveMode})`;
+      els.cycleCountBadge.className = isEarly
+        ? 'tabular-nums text-[11.5px] font-bold text-[#FF3B30] dark:text-[#FF453A]'
+        : 'tabular-nums text-[11.5px] font-semibold text-[#0071E3] dark:text-[#0A84FF]';
+
       els.timelineBar.innerHTML = '';
       els.timelineSteps.innerHTML = '';
 
       if (cycles > 0) {
-        // 1. Pre-cool Block
         if (settings.preCoolMins > 0) {
           const preSeg = document.createElement('div');
           preSeg.className = 'h-full bg-[#0071E3]/30 dark:bg-[#0A84FF]/40 rounded-l-full';
@@ -915,13 +1045,13 @@
           els.timelineSteps.appendChild(prePill);
         }
 
-        // 2. Charge & Rest Cycles
         let cursor = startMins;
         for (let i = 1; i <= cycles; i++) {
           const onStart = minsToTimeStr(cursor);
           const onEnd = minsToTimeStr(cursor + onMinsPerCycle);
           const offEnd = minsToTimeStr(cursor + onMinsPerCycle + offMinsPerCycle);
 
+          // Keep timeline bar charge segment green across all modes
           const onSeg = document.createElement('div');
           onSeg.className = 'h-full bg-[#34C759]';
           onSeg.style.flex = String(onMinsPerCycle);
@@ -933,7 +1063,9 @@
           els.timelineBar.appendChild(offSeg);
 
           const onPill = document.createElement('span');
-          onPill.className = 'px-2 py-0.5 rounded-md bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158] font-medium';
+          onPill.className = isEarly
+            ? 'px-2 py-0.5 rounded-md bg-[#FF3B30]/12 text-[#D70015] dark:text-[#FF453A] font-semibold'
+            : 'px-2 py-0.5 rounded-md bg-[#34C759]/12 text-[#248A3D] dark:text-[#30D158] font-medium';
           onPill.textContent = `⚡ ${onStart}–${onEnd}`;
           els.timelineSteps.appendChild(onPill);
 
@@ -945,7 +1077,6 @@
           cursor += onMinsPerCycle + offMinsPerCycle;
         }
 
-        // 3. Pre-departure Cooldown Block (if Departure Time is set)
         if (hasDeparture && settings.cooldownBufferMins > 0) {
           const bufSeg = document.createElement('div');
           bufSeg.className = 'h-full bg-purple-500/35 dark:bg-purple-400/40 rounded-r-full';
@@ -959,14 +1090,13 @@
         }
       }
 
-      // Copy Summary Text
       state.lastCopyText = [
         `โหมดที่ใช้: ${effectiveMode} (${state.selectedMode === 'Auto' ? 'Auto-Switch' : 'Manual'})`,
         `Start Time: ${startStr}`,
         `End Time: ${endStr}`,
-        `Start Duration: ${startDurStr}`,
-        `End Duration: ${endDurStr}`,
-        `สรุป: ชาร์จ ${cycles} รอบ (ไฟเข้าจริง ${totalChargeThai}) ได้แบตประมาณ ${finalPct}%`
+        `Start Duration: ${startDurStr} (รวม ${totalOnSmartStr})`,
+        `End Duration: ${endDurStr} (รวม ${totalOffSmartStr})`,
+        `สรุป: ชาร์จ ${cycles} รอบ (ไฟเข้าจริง ${totalChargeThai} • พักรวม ${totalRestThai}) ได้แบตประมาณ ${finalPct}%`
       ].join('\n');
     }
 
@@ -984,7 +1114,8 @@
     function syncSlidersUI() {
       els.currentBatteryRange.value = state.currentPct;
       els.currentBatteryInput.value = state.currentPct;
-      const curColor = state.currentPct <= 20 ? '#FF3B30' : '#0071E3';
+      // Red slider only when value < 16
+      const curColor = state.currentPct < 16 ? '#FF3B30' : '#0071E3';
       updateSliderVisual(els.currentBatteryRange, state.currentPct, curColor);
 
       els.targetBatteryRange.value = state.targetPct;
@@ -1029,11 +1160,9 @@
       calculateSchedule();
     }
 
-    // Sliders: live smooth update
     els.currentBatteryRange.addEventListener('input', (e) => setCurrentBattery(e.target.value, true));
     els.targetBatteryRange.addEventListener('input', (e) => setTargetBattery(e.target.value, true));
 
-    // Number Inputs: DO NOT clamp prematurely while typing ('input'), validate on 'change' / 'blur'
     els.currentBatteryInput.addEventListener('input', (e) => {
       if (e.target.value === '') return;
       const num = Number(e.target.value);
@@ -1043,7 +1172,7 @@
         els.currentBatteryRange.value = state.currentPct;
         els.targetBatteryRange.value = state.targetPct;
         els.targetBatteryInput.value = state.targetPct;
-        updateSliderVisual(els.currentBatteryRange, state.currentPct, state.currentPct <= 20 ? '#FF3B30' : '#0071E3');
+        updateSliderVisual(els.currentBatteryRange, state.currentPct, state.currentPct < 16 ? '#FF3B30' : '#0071E3');
         updateSliderVisual(els.targetBatteryRange, state.targetPct, '#34C759');
         calculateSchedule();
       }
@@ -1061,19 +1190,17 @@
         els.currentBatteryRange.value = state.currentPct;
         els.currentBatteryInput.value = state.currentPct;
         updateSliderVisual(els.targetBatteryRange, state.targetPct, '#34C759');
-        updateSliderVisual(els.currentBatteryRange, state.currentPct, state.currentPct <= 20 ? '#FF3B30' : '#0071E3');
+        updateSliderVisual(els.currentBatteryRange, state.currentPct, state.currentPct < 16 ? '#FF3B30' : '#0071E3');
         calculateSchedule();
       }
     });
     els.targetBatteryInput.addEventListener('change', (e) => setTargetBattery(e.target.value, true));
     els.targetBatteryInput.addEventListener('blur', (e) => setTargetBattery(e.target.value, true));
 
-    // Target Preset Pills
     els.targetPresets.forEach(btn => {
       btn.addEventListener('click', () => setTargetBattery(btn.dataset.target, true));
     });
 
-    // Current Time & Now Button
     function setNowTime() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
@@ -1082,17 +1209,18 @@
       els.currentTime.value = state.currentTime;
       calculateSchedule();
     }
+
+    // Standard type="time" handlers matching 0.9.html
     els.currentTime.addEventListener('input', (e) => {
       state.currentTime = e.target.value;
       calculateSchedule();
     });
     els.nowBtn.addEventListener('click', setNowTime);
 
-    // Optional Departure Time & Clear Button
     function updateDepartureUI() {
-      if (state.departureTime) {
+      const depMins = timeStrToMins(state.departureTime);
+      if (depMins !== null) {
         els.clearDepartureBtn.classList.remove('hidden');
-        const depMins = timeStrToMins(state.departureTime);
         const cutMins = (depMins - settings.cooldownBufferMins + 1440) % 1440;
         els.departureHint.innerHTML = `ปลั๊กต้องตัดไฟไม่เกิน <strong class="text-[#1D1D1F] dark:text-white">${minsToTimeStr(cutMins)} น.</strong> (เผื่อพักก่อนออก ${settings.cooldownBufferMins} นาที)`;
       } else {
@@ -1114,7 +1242,6 @@
       calculateSchedule();
     });
 
-    // Quick Pre-departure Buffer Input (Syncs with Settings)
     els.quickBufferInput.addEventListener('input', (e) => {
       if (e.target.value === '') return;
       const val = Math.min(120, Math.max(0, Number(e.target.value) || 0));
@@ -1132,28 +1259,36 @@
       calculateSchedule();
     });
 
-    // Mode Switcher (Auto / Normal / Early)
     function setMode(mode) {
       state.selectedMode = mode;
       const idx = mode === 'Auto' ? 0 : (mode === 'Normal' ? 1 : 2);
       els.segmentPill.style.transform = `translateX(calc(${idx * 100}% + ${idx * 2}px))`;
 
+      if (mode === 'Early') {
+        els.segmentPill.classList.add('ring-1', 'ring-[#FF3B30]/40');
+      } else {
+        els.segmentPill.classList.remove('ring-1', 'ring-[#FF3B30]/40');
+      }
+
       els.modeBtns.forEach(btn => {
+        btn.classList.remove('text-[#86868B]', 'text-[#1D1D1F]', 'dark:text-white', 'text-[#FF3B30]', 'dark:text-[#FF453A]', 'font-medium', 'font-semibold', 'font-bold');
         if (btn.dataset.mode === mode) {
-          btn.classList.remove('text-[#86868B]', 'font-medium');
-          btn.classList.add('text-[#1D1D1F]', 'dark:text-white', 'font-semibold');
+          if (mode === 'Early') {
+            btn.classList.add('text-[#FF3B30]', 'dark:text-[#FF453A]', 'font-bold');
+          } else {
+            btn.classList.add('text-[#1D1D1F]', 'dark:text-white', 'font-semibold');
+          }
         } else {
           btn.classList.add('text-[#86868B]', 'font-medium');
-          btn.classList.remove('text-[#1D1D1F]', 'dark:text-white', 'font-semibold');
         }
       });
 
       if (mode === 'Auto') {
-        els.modeDescription.innerHTML = '<strong>Auto:</strong> ใช้โหมด Normal เป็นหลัก และจะสลับเป็น Early ยิงยาวให้อัตโนมัติหากเวลาออกเดินทางกระชั้นชิดเกินกว่าจะแบ่งรอบทัน';
+        els.modeDescription.innerHTML = `<strong>Auto:</strong> ใช้โหมด Normal เป็นหลัก (หากเวลาจำกัดแต่ยังทำได้ ≥ ${settings.earlyThresholdPct}% จะคงรอบมีพักไว้) และสลับเป็น <strong class="text-[#FF3B30] dark:text-[#FF453A]">Early</strong> ยิงยาวอัตโนมัติถ้าต่ำกว่า ${settings.earlyThresholdPct}%`;
       } else if (mode === 'Normal') {
-        els.modeDescription.innerHTML = `<strong>Normal:</strong> ล็อกรอบมาตรฐาน <strong>1h 0m / พัก ${settings.restDurationMins}m</strong> ไปเรื่อยๆ จนถึงเป้าหมาย (เหมาะสำหรับชาร์จทิ้งตอนว่าง)`;
+        els.modeDescription.innerHTML = `<strong>Normal:</strong> เฉลี่ยรอบมาตรฐาน (~45–60 นาที) / พัก <strong>${settings.restDurationMins}m</strong> จนถึงเป้าหมาย พร้อมแสดงเวลาจ่ายไฟรวมและพักรวม`;
       } else {
-        els.modeDescription.innerHTML = `<strong>Early:</strong> ยิงยาว <strong>1 รอบรวดเดียว</strong> ไม่พักระหว่างทาง แล้วไปพัก <strong>${settings.restDurationMins}m</strong> ทีเดียวตอนจบเพื่อรีดไฟให้ทันเวลาออกเดินทาง`;
+        els.modeDescription.innerHTML = `<strong class="text-[#FF3B30] dark:text-[#FF453A]">Early (โหมดพิเศษ):</strong> ยิงยาว <strong>1 รอบรวดเดียว</strong> ไม่พักระหว่างทาง แล้วไปพัก <strong>${settings.restDurationMins}m</strong> ทีเดียวตอนจบเพื่อรีดไฟให้ทันเวลาออกเดินทาง`;
       }
 
       calculateSchedule();
@@ -1166,11 +1301,20 @@
     // ==========================================
     // 7. SETTINGS MODAL LOGIC
     // ==========================================
+    function parseRate(val, fallback) {
+      const n = parseFloat(val);
+      if (Number.isNaN(n) || n <= 0) return fallback;
+      return Math.min(30, Math.round(n * 100) / 100);
+    }
+
     function openSettings() {
       els.setPreCool.value = settings.preCoolMins;
       els.setBuffer.value = settings.cooldownBufferMins;
       els.setRest.value = settings.restDurationMins;
       els.setMaxCap.value = settings.maxCapPct;
+      els.setEarlyThreshold.value = settings.earlyThresholdPct;
+      els.setRateLow.value = settings.rateLowPct;
+      els.setRateHigh.value = settings.rateHighPct;
       els.settingsModal.classList.remove('hidden');
     }
 
@@ -1179,6 +1323,9 @@
       settings.cooldownBufferMins = Math.min(120, Math.max(0, Number(els.setBuffer.value) || 0));
       settings.restDurationMins = Math.min(60, Math.max(1, Number(els.setRest.value) || 5));
       settings.maxCapPct = Math.min(100, Math.max(50, Number(els.setMaxCap.value) || 95));
+      settings.earlyThresholdPct = Math.min(100, Math.max(50, Number(els.setEarlyThreshold.value) || 95));
+      settings.rateLowPct = parseRate(els.setRateLow.value, DEFAULT_SETTINGS.rateLowPct);
+      settings.rateHighPct = parseRate(els.setRateHigh.value, DEFAULT_SETTINGS.rateHighPct);
 
       saveSettings();
       els.quickBufferInput.value = settings.cooldownBufferMins;
@@ -1200,6 +1347,9 @@
       els.setBuffer.value = settings.cooldownBufferMins;
       els.setRest.value = settings.restDurationMins;
       els.setMaxCap.value = settings.maxCapPct;
+      els.setEarlyThreshold.value = settings.earlyThresholdPct;
+      els.setRateLow.value = settings.rateLowPct;
+      els.setRateHigh.value = settings.rateHighPct;
       els.quickBufferInput.value = settings.cooldownBufferMins;
       setTargetBattery(settings.maxCapPct, true);
       updateDepartureUI();
@@ -1251,7 +1401,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       els.quickBufferInput.value = settings.cooldownBufferMins;
       setNowTime();
-      state.currentPct = 41;
+      state.currentPct = 20;
       state.targetPct = settings.maxCapPct;
       syncSlidersUI();
       updateDepartureUI();
